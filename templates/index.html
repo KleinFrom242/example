@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Flask Example Project</h1>
+  <p>This project demonstrates login, webhooks, API access, rate limiting, and CSRF protection.</p>
+  <ul>
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li>Webhook endpoint: <code>/webhook</code> (POST JSON)</li>
+    <li>API endpoint: <code>/api/data</code> (needs X-API-KEY header)</li>
+  </ul>
+
+  <div class="card">
+    <h2>Demo: Send GET from server</h2>
+    <p>Click the button to have the server perform a GET (server-side) and return the response.</p>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input id="demo-url" type="text" value="https://httpbin.org/get" style="flex:1;min-width:220px">
+      <input id="demo-key" type="text" placeholder="Optional API key">
+      <button id="demo-send">Send GET</button>
+    </div>
+    <pre id="demo-result" style="margin-top:12px;background:#f3f4f6;padding:12px;border-radius:8px;overflow:auto;max-height:300px"></pre>
+  </div>
+
+  <script>
+    const btn = document.getElementById('demo-send');
+    const resultEl = document.getElementById('demo-result');
+
+    function show(text){
+      resultEl.textContent = text;
+    }
+
+    btn.addEventListener('click', async function(){
+      const url = document.getElementById('demo-url').value;
+      const key = document.getElementById('demo-key').value;
+      const params = new URLSearchParams({url});
+      if(key) params.set('api_key', key);
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      show('Waiting for server...');
+
+      try{
+        const res = await fetch('/demo/get?' + params.toString());
+        const text = await res.text();
+
+        // Try to parse JSON and pretty-print
+        try{
+          const js = JSON.parse(text);
+          show(JSON.stringify(js, null, 2));
+        }catch(e){
+          show(text);
+        }
+
+        if(!res.ok){
+          // show status if non-200
+          resultEl.textContent = `HTTP ${res.status}\n` + resultEl.textContent;
+        }
+      }catch(err){
+        show('Request failed: ' + err.message);
+      }finally{
+        btn.disabled = false;
+        btn.textContent = 'Send GET';
+      }
+    })
+  </script>
+{% endblock %}

@@ -1,0 +1,61 @@
+/* Simple clean stylesheet for the example Flask app */
+:root{
+  --bg:#f7fafc;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0ea5a4;
+  --text:#0f172a;
+  --shadow: 0 6px 18px rgba(15,23,42,0.08);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+}
+.container{
+  max-width:900px;
+  margin:32px auto;
+  padding:0 16px;
+}
+
+.site-header{
+  background:linear-gradient(90deg, rgba(14,165,164,0.08), rgba(59,130,246,0.04));
+  border-bottom:1px solid rgba(15,23,42,0.04);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 16px;
+}
+.brand a{color:var(--text);text-decoration:none;font-weight:600}
+.nav{display:flex;gap:12px;align-items:center}
+.nav-link{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+.nav-link:hover{background:rgba(15,23,42,0.03);color:var(--text)}
+
+main.container{background:transparent;margin-top:24px}
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+h1,h2{margin:0 0 12px 0}
+p{margin:0 0 12px 0;color:var(--muted)}
+
+form{display:block}
+input[type=text],input[type=password],textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.08);margin-top:6px}
+button, input[type=submit]{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+button:hover,input[type=submit]:hover{filter:brightness(0.98)}
+
+.site-footer{padding:18px 0;text-align:center;color:var(--muted);font-size:14px;margin-top:36px}
+
+@media (max-width:600px){
+  .header-inner{flex-direction:column;gap:8px}
+  .container{margin:16px auto}
+}

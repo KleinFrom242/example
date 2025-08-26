@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Protected Page</h2>
+  <p>Welcome, {{ user.id }} — you're logged in.</p>
+  <p>Session: {{ session }}</p>
+{% endblock %}
